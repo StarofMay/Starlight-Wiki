@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlight</title>
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1;
+        background-image: url('bg.png');
+        margin-bottom: 30px;
+        }
+
+    .container {
+        width: 97%;
+        color: rgb(2, 0, 120) !important; /*ensures nga mao ni color sa text throughout*/
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        position: relative;
+        min-height: 100px;
+        text-align: left; 
+        font-family:monospace;
+        font-size: 40px;
+        }
+
+    /* Header styles */
+    .header-container {
+        width: 97%;
+        color: rgb(255, 255, 255);
+        background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.png');/*semi-transparent para cool*/
+        background-size: cover;
+        background-position: center;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        position: relative;
+        text-align: center; 
+        font-family: 'Arial', sans-serif;
+        font-size: 35px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        outline-style: dotted; /*outline style*/
+        outline-color: #230bff;
+        outline-width: 6px;
+        }
+
+    /* Navigation styles */
+        .nav-container {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+            /* Hamburger menu styles */
+            .menu-toggle {
+                display: none;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 28px;
+                cursor: pointer;
+                margin-right: 10px;
+            }
+
+            @media (max-width: 700px) {
+                .nav-wrapper {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                }
+                .nav-wrapper.active {
+                    display: flex;
+                }
+                .menu-toggle {
+                    display: block;
+                }
+                ul.nav {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                ul.nav li {
+                    margin: 10px 0;
+                }
+            }
+        /*navigation style*/
+        ul.nav {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+        ul.nav li {
+            margin: 0 15px;
+        }
+        ul.nav li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        ul.nav li a:hover {
+            background-color: #0b7dff;
+            transform: translateY(-2px);
+        }
+
+        /*to make every first letter of a paragraph bold and large*/
+        p::first-letter { /*a pseudo-element*/
+            font-size: x-large;
+            font-weight: bold;
+        }
+
+        .insta-flex {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px; /* space between blockquote and p */
+            overflow: auto;/*adds scroll bar when needed*/
+        }
+        .insta-flex p {
+            flex: 1;
+            margin: 0;
+            text-align: justify;
+            align-self: flex-start;
+        }
+
+        /*to display the discription in about section*/
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.png');
+            background-size: cover;
+            color: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            left: 100%;/*it displays on the right*/
+            margin-left: 30px;
+            width: 490px;
+            z-index: 1000;/*asa siya magpa-kita*/
+            top: 0;/*displays on the same height as the image*/
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .desc {
+            padding: 15px;
+            text-align: justify;
+            font-size: 20px;
+        }
+
+        /*table styling for art process*/
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 2px solid #2200ff;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 25px;
+        }
+        th {
+            background: rgba(0, 2, 59, 0.536);/*opacity for the titles on top sa table*/
+            color: white;
+        }
+        .table-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .caption {
+            caption-side: top;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: rgb(3, 0, 202);
+        }
+
+        /* style for socials */
+        .image-gallery {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .image-gallery img {
+            width: 300px;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        /*Commision form*/
+    form {
+        border-radius: 5px;
+        background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.png');
+        padding: 20px;
+    }
+    label {
+        display: block;
+        color: white;
+        font-size: 20px;
+    }
+    input[type=text], select {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        display: inline-block;
+        border: 1px solid #230bff;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    input[type=submit] {
+        width: 100%;
+        background-color: #0b7dff;
+        color: white;
+        padding: 14px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    input[type=submit]:hover {
+        background-color: #0b1fff;
+    }
+
+    /*footer design*/
+    .footer {
+            text-align: center;
+            font-size: 16px;
+            padding: 20px;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 8px;
+            margin-top: 30px;
+            outline-style: dotted; /*outline style*/
+            outline-color: #230bff;
+            outline-width: 6px;
+        }
+</style>
+
+<body>
+    <div class="container">
+        <!-- Header with title and navigation -->
+        <div class="header-container">
+            <h1 style="-webkit-text-stroke: 0.9px #333; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">⋆.˚Starlight Discussion⋆.˚</h1>
+                <!-- Navigation bar -->
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <div class="nav-wrapper">
+                    <ul class="nav">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#artstyle">Artstyle</a></li>
+                        <li><a href="#works">Works</a></li>
+                        <li><a href="#socials">Socials</a></li>
+                        <li><a href="#commission">Commission</a></li>
+                    </ul>
+                </div>
+    </div>
+    <script> /*script for mobile menu toggle*/
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navWrapper = document.querySelector('.nav-wrapper');
+        menuToggle.addEventListener('click', function() {
+            navWrapper.classList.toggle('active');
+        });
+    });
+    </script>
+
+<!--about section-->
+    <div class="container" id="about">
+        <h2 style="color:rgb(0, 3, 200)">About 𐔌՞. .՞𐦯</h2>
+        <p style="font-size: 25px; text-align: center; color:rgb(0, 3, 200);"><b>⋆˚꩜.ᐟ  Welcome to Starlight's Discussion page! ⋆˚꩜.ᐟ </b></p> 
+        
+        <p style="font-size: 20px; text-align: justify;">Here, we delve into the enchanting world of Starlight, exploring its unique art style, notable works, and where you can find more about it online. Whether you're a fan or just curious, there's something here for everyone.</p>
+
+        <h3 style="color:rgb(0, 3, 200); font-size: 25px;">Who is Starlight? ⋆｡°✩</h3>
+        <div class="dropdown" style="width: 550px;"><!--instagram embedded-->
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DPTMubik4Ar/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:640px; min-width:300px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DPTMubik4Ar/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank">  <a href="https://www.instagram.com/reel/DPTMubik4Ar/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+        
+        <div class="dropdown-content">
+            <p style="font-size: 20px; text-align: justify;">
+                Starlight is an artist known for their anime-inspired artstyle, vibrant colors, textures, and angles. Starlight's art has garnered a small following, with fans appreciating the colors and textures that can be seen in each piece.<br><br>
+                Starlight mainly draws portraits, specifically in 3/4 view. Majority of her portraits are of women, specifically her OC named "Liveria".<br><br>
+                She also like to make short animated videos and/or GIFs.She also draws fanart of popular characters from anime and cartoons including also of celebrities. Some of her most loved fanart pieces include characters from "Toilet-bound Hanako kun", "Demon Slayer", and Kim Sunoo from Enhypen.<br><br>
+                Starlight mainly uses IbisPaint X on her tablet to create her digital artworks and animations but she also uses Sketchbook at times. She rarely uses references with her art which shows up on the anatomy and angle on some of her drawings. She is currently working hard on breaking this bad habit. <br><br>
+                Starlight also occasionally makes traditional art using oil pastels, colored pencils, and water colors. She also likes to take pictures of scenery.<br><br>
+                Starlight is currently a student in college. She is still learning and improving her art skills. She hopes to become an even better artist in the future.<br>(∩^o^)⊃━☆:･ﾟ✧*:･ﾟ✧✯
+            </p>
+        </div>
+        </div>
+    </div>
+
+<!--artstyle section-->
+    <div class="container" id="artstyle">
+        <h2 style="color:rgb(0, 3, 200)">Artstyle 🎨🖌️</h2><!--emojis ehehe-->
+        <p style="font-size: 25px; text-align: center; color:rgb(0, 3, 200);"><b>⋆˚꩜.ᐟ  What makes Starlight's artstyle unique? ⋆˚꩜.ᐟ </b></p> 
+
+        <p style="font-size: 20px; text-align: justify;">Every artist has their own artstyle which makes their artwork unique from everyone else. So, what are the unique elements of Starlight's artstyle? Let's explore their drawing process and learn about it!</p>
+
+        <table> <!--table for art process-->
+        <caption class="caption">Art Process</caption>
+        <thead>
+            <tr>
+                <th width="30%">Visual</th>
+                <th width="20%">Step</th>
+                <th width="50%">Description</th>
+            </tr>
+            <tr>
+                <td><img src="pens.jpg" alt="Artstyle Example 1" class="table-image"></td>
+                <td>1. Tools</td>
+                <td>These are the pens used by Starlight. The pen on the top is used for line art and coloring while the pen on the bottom is used for blush shading.</td>
+            </tr>
+            <tr>
+                <td><img src="sketch.jpg" alt="Artstyle Example 2" class="table-image"></td>
+                <td>2. Rough Sketch</td>
+                <td>Starlight starts her drawing by blocking the basic shapes. This helps her figure out the anatomy and perspective of the drawing.</td>
+            </tr>
+            <tr>
+                <td><img src="clean-up.jpg" alt="Artstyle Example 3" class="table-image"></td>
+                <td>3. Clean Up Sketch</td>
+                <td>After that, she does a clean up sketch so that she can easily imagine how the hair would fall and where the wrinkles of the clothes would be.</td>
+            </tr>
+            <tr>
+                <td><img src="lineart.jpg" alt="Artstyle Example 4" class="table-image"></td>
+                <td>4. Line Art</td>
+                <td>After that, she draws the line art. By using a textured brush for this, the drawing would have texture and it won't look flat. It's also a bonus that the textured brush makes the drawing look much more interesting.</td>
+            </tr>
+            <tr>
+                <td><img src="block.jpg" alt="Artstyle Example 5" class="table-image"></td>
+                <td>5. Block Color</td>
+                <td>By blocking the entire drawing with a singular color, it is easier to color and shade later on. The block color also ensures that the line art, which is transparent at certain points, has a color below it so that it's appears solid.</td>
+            </tr>
+            <tr>
+                <td><img src="base.jpg" alt="Artstyle Example 6" class="table-image"></td>
+                <td>6. Base Color</td>
+                <td>The base color is added on top of the block color. This helps to establish the overall color palette of the drawing.</td>
+            </tr>
+            <tr>
+                <td><img src="shading.jpg" alt="Artstyle Example 7" class="table-image"></td>
+                <td>7. Shading</td>
+                <td>After the base color shading is added. Starlight uses the blend mode "Multiply" in order to get the shadows on their drawing. They also add blush to the cheecks, nose, chin, and ears to make the skin look alive. The eyes are also colored in this stage.</td>
+            </tr>
+            <tr>
+                <td><img src="withoverlay.jpg" alt="Artstyle Example 8" class="table-image"></td>
+                <td>8. Final Touches</td>
+                <td>Lastly, Starlight sometimes add extra lighting colors to make the overall artwork more interesting and look more polished. In this drawing, you can see that they added an orange overlay to the right side of the drawing to add warmth and a blue overlay on the left to make the shadows colder.</td>
+            </tr>
+        </thead>
+        </table>
+
+        <p style="font-size: 20px; text-align: justify;">The brush used for the line art, the way they draw using hard edges and angles, along with the way they color is what makes their art unique very evidently theirs.</p>
+    </div>
+
+<!--artworks section-->
+    <div class="container" id="works">
+        <h2 style="color:rgb(0, 3, 200)">Works °❀⋆.ೃ࿔*:･</h2><!--emojis ehehe-->
+        <p style="font-size: 25px; text-align: center; color:rgb(0, 3, 200);"><b>⋆˚꩜.ᐟ Starlight's art gallery ⋆˚꩜.ᐟ </b></p> 
+
+        <p style="font-size: 20px; text-align: justify;">These are some of Starlight's artworks. Please enjoy them slowly!</p>
+
+        <!--Artworks from instagram-->
+        <div class="insta-flex"><!--pictures-->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTO6-kEz94/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:60%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTO6-kEz94/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"><a href="https://www.instagram.com/p/DPTO6-kEz94/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTPHxdE-OM/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:60%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTPHxdE-OM/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/p/DPTPHxdE-OM/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTMJKPE6An/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTMJKPE6An/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/p/DPTMJKPE6An/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+    </div>
+
+    <div class="insta-flex"><!--animations-->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPTKzhFk3pt/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:100px; padding:0; width: 60%; width:-webkit-calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DPTKzhFk3pt/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none;" target="_blank"> <a href="https://www.instagram.com/reel/DPTKzhFk3pt/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPTKRYnkxjN/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:60%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DPTKRYnkxjN/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/reel/DPTKRYnkxjN/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPTLgTYk5Fl/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DPTLgTYk5Fl/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/reel/DPTLgTYk5Fl/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+    </div>
+
+    <div class="insta-flex"><!--pictures-->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTK-fQE7f7/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTK-fQE7f7/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/p/DPTK-fQE7f7/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTJk6ak1YY/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTJk6ak1YY/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/p/DPTJk6ak1YY/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPTJzZXE26z/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DPTJzZXE26z/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <a href="https://www.instagram.com/p/DPTJzZXE26z/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Zarlight (@the_zarlight)</a></p></div></blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+    </div>
+
+<!--socials section-->
+    <div class="container" id="socials">
+        <h2 style="color:rgb(0, 3, 200)">Socials ˙✧📷｡˚</h2>
+        <p style="font-size: 25px; text-align: center; color:rgb(0, 3, 200);"><b>⋆˚꩜.ᐟ Where can you find Starlight? ⋆˚꩜.ᐟ </b></p> 
+
+        <p style="font-size: 20px; text-align: justify;">These are the official social media links for Starlight. You can reach out to them on the following accounts:</p>
+
+        <div class="image-gallery" style="float: center; justify-content: center;"><!--place them in center-->
+          <img src="instagram.png" alt="Instagram">
+          <img src="tiktok.png" alt="Tiktok">
+        </div>
+    </div>
+
+<!--commission section form-->
+    <div class="container" id="commission">
+    <h2 style="font-size: 35px;">Write a commission request for Starlight! ⤦⋆˚࿔ </h2>
+        <form action="/action_page.php">
+            <label for="fname">Full Name</label>
+                <input type="text" id="fname" name="fullname" placeholder="Your name..">
+
+            <label for="lname">Socials</label>
+                <input type="text" id="lname" name="socials" placeholder="Your username name..">
+
+             <label for="lname">Commision Request</label>
+                <input type="text" id="lname" name="commission" placeholder="Your commission request..">
+
+                <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Starlight Discussion | <a href="#privacy" style="color: #0b7dff;">Privacy Policy</a> | <a href="#terms" style="color: #0b7dff;">Terms of Service</a></p>
+            <p>Follow us on: 
+                <a href="https://www.tiktok.com/@starlight_arthub?lang=en" style="color: #0b7dff;">Tiktok</a> | 
+                <a href="https://www.instagram.com/the_zarlight/" style="color: #0b7dff;">Instagram</a>
+            </p>
+        </div>
+</body>
+
+</html>
