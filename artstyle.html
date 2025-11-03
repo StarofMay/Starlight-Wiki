@@ -8,6 +8,9 @@
 </head>
 
 <style>
+    * { /*helps with consistent sizing*/
+        box-sizing: border-box; /*apil padding and border sa calcu*/
+    }
     body {
         font-family: Arial, sans-serif;
         line-height: 1;
@@ -16,7 +19,8 @@
         }
 
     .container {
-        width: 97%;
+        width: 100%;
+        max-width: 1800px;
         color: rgb(2, 0, 120) !important; /*ensures nga mao ni color sa text throughout*/
         border-radius: 10px;
         padding: 20px;
@@ -25,7 +29,8 @@
         min-height: 100px;
         text-align: left; 
         font-family:monospace;
-        font-size: 40px;
+        font-size: clamp(12px, 2vw, 14px); /*responsive font size*/
+        margin: 0 auto;
         }
 
     /* Header styles */
@@ -40,7 +45,7 @@
         position: relative;
         text-align: center; 
         font-family: 'Arial', sans-serif;
-        font-size: 35px;
+        font-size: clamp(16px, 2vw, 22px); /*responsive font size*/
         border-radius: 8px;
         margin-bottom: 20px;
         outline-style: dotted; /*outline style*/
@@ -110,6 +115,13 @@
             background-color: #0b7dff;
             transform: translateY(-2px);
         }
+        
+        h2 {
+            font-size: clamp(24px, 3vw, 32px); /*min, ideal, max*/
+        }
+        p { /*for all paragraphs*/
+        font-size: clamp(12px, 1vw, 14px); /*min, ideal, max*/
+        }
 
         /*to make every first letter of a paragraph bold and large*/
         p::first-letter { /*a pseudo-element*/
@@ -147,7 +159,7 @@
             border-radius: 8px;
             left: 100%;/*it displays on the right*/
             margin-left: 30px;
-            width: 490px;
+            width: 550px;
             z-index: 1000;/*asa siya magpa-kita*/
             top: 0;/*displays on the same height as the image*/
         }
@@ -171,7 +183,7 @@
             padding: 8px;
             text-align: left;
             vertical-align: top;
-            font-size: 25px;
+            font-size: clamp(16px, 1vw, 18px);
         }
         th {
             background: rgba(0, 2, 59, 0.536);/*opacity for the titles on top sa table*/
@@ -185,10 +197,22 @@
         }
         .caption {
             caption-side: top;
-            font-size: 30px;
+            font-size: clamp(14px, 1vw, 16px);
             font-weight: bold;
             margin-bottom: 10px;
             color: rgb(3, 0, 202);
+        }
+        @media (max-width: 768px) {
+        .table {
+            min-height: 900px; /* Slightly more on mobile */
+            padding-bottom: 50px;
+        }
+        }
+        @media (max-width: 480px) {
+        .table {
+            min-height: 950px; /* Even more for small screens */
+            padding-bottom: 40px;
+        }
         }
 
         /* style for socials */
@@ -239,7 +263,7 @@
 
     /*footer design*/
     .footer {
-            text-align: center;
+            text-align: center !important;
             font-size: 16px;
             padding: 20px;
             background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.png');
@@ -447,5 +471,6 @@
             </p>
         </div>
 </body>
+
 
 </html>
